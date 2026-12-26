@@ -1,0 +1,16 @@
+{
+  "name": "meal-push",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-09-03",
+  "compatibility_flags": ["nodejs_compat"],
+  "account_id": "YOUR_CLOUDFLARE_ACCOUNT_ID",
+  "workers_dev": true,
+  "vars": {"PUSH_ENABLED": "true"},
+  "d1_databases": [{"binding": "DB", "database_name": "meal-push", "database_id": "YOUR_D1_DATABASE_ID"}],
+  "queues": {
+    "producers": [{"binding": "SEND_QUEUE", "queue": "meal-push-send"}],
+    "consumers": [{"queue": "meal-push-send", "max_batch_size": 1, "max_batch_timeout": 1, "max_retries": 2, "max_concurrency": 5}]
+  },
+  "triggers": {"crons": ["* * * * *"]},
+  "observability": {"enabled": false}
+}
